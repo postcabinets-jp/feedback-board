@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import cover from "../../docs/cover.png";
@@ -70,11 +69,6 @@ const features = [
     ]
   }
 ];
-
-export const metadata: Metadata = {
-  title: "Feedback Board | POSTCABINETS",
-  description: "Collect feature requests, votes, and comments, and share a roadmap. 要望・投票・コメントを集め、ロードマップを公開する掲示板です。",
-};
 
 export default function Home() {
   return (

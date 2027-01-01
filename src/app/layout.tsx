@@ -9,8 +9,13 @@ const geistSans = Geist({
 })
 
 export const metadata: Metadata = {
-  title: 'Feedback Board',
-  description: '機能要望投票+優先順位付けOSS — Open-source Canny alternative',
+  title: "Feedback Board | POSTCABINETS",
+  description: "Collect feature requests, votes, and comments, and share a roadmap. 要望・投票・コメントを集め、ロードマップを公開する掲示板です。",
+  openGraph: {
+    title: "Feedback Board",
+    description: "Collect feature requests, votes, and comments, and share a roadmap. 要望・投票・コメントを集め、ロードマップを公開する掲示板です。",
+    type: "website",
+  },
 }
 
 export default function RootLayout({
