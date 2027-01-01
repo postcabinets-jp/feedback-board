@@ -118,13 +118,6 @@ export const createPostSchema = z.object({
       .optional()
       .transform((v) => v?.trim() || null),
   ),
-  author_email: z
-    .string()
-    .email('有効なメールアドレスを入力してください')
-    .nullable()
-    .optional()
-    .or(z.literal(''))
-    .transform((v) => (v ? v.trim() : null)),
 })
 
 export const updatePostStatusSchema = z.object({

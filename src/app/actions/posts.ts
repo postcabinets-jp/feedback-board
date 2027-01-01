@@ -19,7 +19,6 @@ export async function createPost(boardId: string, boardSlug: string, formData: F
     description: formData.get('description'),
     category: formData.get('category'),
     author_name: formData.get('author_name'),
-    author_email: formData.get('author_email'),
   })
   if (!parsed.success) {
     return { error: parsed.error.issues[0].message }
@@ -28,15 +27,14 @@ export async function createPost(boardId: string, boardSlug: string, formData: F
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  const { title, description, category, author_name, author_email } = parsed.data
+  const { title, description, category, author_name } = parsed.data
 
   const { data, error } = await supabase
     .from('posts')
     .insert([{
       board_id: boardId,
       author_id: user?.id ?? null,
-      author_email: user?.email ?? author_email,
-      author_name,
+      author_name: author_name || (user?.user_metadata?.display_name as string | undefined) || null,
       title,
       description,
       category,

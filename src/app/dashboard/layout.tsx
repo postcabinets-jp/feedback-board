@@ -21,7 +21,7 @@ export default async function DashboardLayout({
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('display_name, email, avatar_url')
+    .select('display_name, avatar_url')
     .eq('id', user.id)
     .single()
 
@@ -29,7 +29,7 @@ export default async function DashboardLayout({
     <div className="flex h-screen bg-neutral-50">
       <DashboardSidebar boards={boards ?? []} />
       <div className="flex flex-1 flex-col overflow-hidden">
-        <DashboardHeader user={profile ?? { display_name: null, email: user.email ?? '', avatar_url: null }} />
+        <DashboardHeader user={{ display_name: profile?.display_name ?? null, avatar_url: profile?.avatar_url ?? null, email: user.email ?? '' }} />
         <main className="flex-1 overflow-auto p-6">
           {children}
         </main>

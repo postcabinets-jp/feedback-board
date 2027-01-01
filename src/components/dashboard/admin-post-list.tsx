@@ -150,9 +150,9 @@ export function AdminPostList({ posts, boardId, boardSlug, currentStatus, search
                   <span className="text-xs text-neutral-400">
                     {new Date(post.created_at).toLocaleDateString('ja-JP')}
                   </span>
-                  {(post.author_name || post.author_email) && (
+                  {post.author_name && (
                     <span className="text-xs text-neutral-400">
-                      {post.author_name || post.author_email}
+                      {post.author_name}
                     </span>
                   )}
                 </div>

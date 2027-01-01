@@ -9,6 +9,9 @@ CREATE TABLE profiles (
 );
 ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "profiles_public_read" ON profiles FOR SELECT USING (true);
+-- Names and avatars are public, email addresses are not
+REVOKE SELECT ON profiles FROM anon, authenticated;
+GRANT SELECT (id, display_name, avatar_url, created_at, updated_at) ON profiles TO anon, authenticated;
 CREATE POLICY "profiles_own_update" ON profiles FOR UPDATE USING (auth.uid() = id);
 CREATE POLICY "profiles_own_insert" ON profiles FOR INSERT WITH CHECK (auth.uid() = id);
 
@@ -33,7 +36,6 @@ CREATE TABLE posts (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   board_id UUID REFERENCES boards ON DELETE CASCADE NOT NULL,
   author_id UUID REFERENCES auth.users,
-  author_email TEXT,
   author_name TEXT,
   title TEXT NOT NULL,
   description TEXT NOT NULL,
@@ -70,7 +72,7 @@ CREATE POLICY "votes_public_read" ON votes FOR SELECT USING (true);
 CREATE TABLE comments (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   post_id UUID REFERENCES posts ON DELETE CASCADE NOT NULL,
-  author_id UUID REFERENCES auth.users NOT NULL,
+  author_id UUID REFERENCES profiles NOT NULL,
   content TEXT NOT NULL,
   is_admin BOOLEAN DEFAULT false,
   created_at TIMESTAMPTZ DEFAULT now()

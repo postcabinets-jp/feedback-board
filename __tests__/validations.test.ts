@@ -387,26 +387,10 @@ describe('createPostSchema', () => {
     if (r.success) expect(r.data.author_name).toBeNull()
   })
 
-  it('accepts valid author_email', () => {
+  it('drops email addresses, because posts are public', () => {
     const r = createPostSchema.safeParse({ ...valid, author_email: 'a@b.com' })
     expect(r.success).toBe(true)
-    if (r.success) expect(r.data.author_email).toBe('a@b.com')
-  })
-
-  it('transforms empty author_email to null', () => {
-    const r = createPostSchema.safeParse({ ...valid, author_email: '' })
-    expect(r.success).toBe(true)
-    if (r.success) expect(r.data.author_email).toBeNull()
-  })
-
-  it('transforms null author_email to null', () => {
-    const r = createPostSchema.safeParse({ ...valid, author_email: null })
-    expect(r.success).toBe(true)
-    if (r.success) expect(r.data.author_email).toBeNull()
-  })
-
-  it('rejects invalid author_email', () => {
-    expectFail(createPostSchema.safeParse({ ...valid, author_email: 'not-email' }))
+    if (r.success) expect(r.data).not.toHaveProperty('author_email')
   })
 
   it('rejects category over 100 chars', () => {

@@ -79,7 +79,6 @@ export interface Database {
           id: string
           board_id: string
           author_id: string | null
-          author_email: string | null
           author_name: string | null
           title: string
           description: string
@@ -94,7 +93,6 @@ export interface Database {
           id?: string
           board_id: string
           author_id?: string | null
-          author_email?: string | null
           author_name?: string | null
           title: string
           description: string

@@ -54,7 +54,7 @@ export default async function PostDetailPage({ params }: PageProps) {
 
   const { data: rawComments } = await supabase
     .from('comments')
-    .select(`*, author:profiles(display_name, email)`)
+    .select(`*, author:profiles(display_name)`)
     .eq('post_id', postId)
     .order('created_at', { ascending: true })
 
@@ -117,7 +117,6 @@ export default async function PostDetailPage({ params }: PageProps) {
           {comments.map((comment) => {
             const authorName =
               comment.author?.display_name ||
-              comment.author?.email ||
               '匿名'
             return (
               <div

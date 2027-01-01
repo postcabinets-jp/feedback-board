@@ -50,8 +50,8 @@ export function PostDetailClient({ post, boardSlug, hasVoted, isLoggedIn }: Post
         <h1 className="text-xl font-bold text-neutral-900 mb-2">{post.title}</h1>
         <p className="text-neutral-600 whitespace-pre-wrap leading-relaxed">{post.description}</p>
         <div className="mt-3 text-xs text-neutral-400 flex items-center gap-3">
-          {(post.author_name || post.author_email) && (
-            <span>{post.author_name || post.author_email}</span>
+          {post.author_name && (
+            <span>{post.author_name}</span>
           )}
           <span>{new Date(post.created_at).toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
         </div>
